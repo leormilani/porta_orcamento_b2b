@@ -2,8 +2,8 @@
 
 Aplicação web B2B desenvolvida em **Angular** para consulta de catálogo corporativo, visualização de detalhes técnicos com regras de quantidade mínima e prazo, composição de lista de cotação com estado reativo e envio de solicitação de orçamento via formulário reativo.
 
-> **Deploy ao vivo:** `[Adicionar link da Vercel aqui]`  
-> **Repositório:** `[Adicionar link do GitHub aqui]`
+> **Deploy ao vivo: https://portaorcamentob2b.vercel.app 
+> **Repositório** https://github.com/leormilani/portal-orcamento-b2b
 
 ---
 
