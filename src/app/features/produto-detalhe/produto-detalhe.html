@@ -1,0 +1,73 @@
+<a routerLink="/catalogo" class="voltar-link">← Voltar ao catálogo</a>
+
+@if (produto(); as item) {
+  <article class="detalhe-grid">
+    <div class="detalhe-midia">
+      <img [src]="item.imagemUrl" [alt]="item.nome" class="detalhe-img" />
+    </div>
+
+    <div class="detalhe-info">
+      <div class="card__meta">
+        <span class="tag">{{ item.categoria }}</span>
+        <span class="sku">{{ item.sku }}</span>
+      </div>
+
+      <h1>{{ item.nome }}</h1>
+      <p class="detalhe-desc">{{ item.descricaoCompleta }}</p>
+
+      <div class="detalhe-specs">
+        <h3>Especificações técnicas</h3>
+        <ul>
+          @for (spec of item.especificacoes; track spec) {
+            <li>{{ spec }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="detalhe-regras">
+        <span>Quantidade mínima: <strong>{{ item.quantidadeMinima }} un.</strong></span>
+        <span>Prazo médio: <strong>{{ item.prazoEntregaDias }} dias úteis</strong></span>
+      </div>
+
+      <div class="form-bloco">
+        <label for="qtd">Quantidade desejada (mín. {{ item.quantidadeMinima }})</label>
+        <input
+          id="qtd"
+          type="number"
+          [min]="item.quantidadeMinima"
+          [value]="quantidade()"
+          (input)="quantidade.set(+$any($event.target).value)"
+        />
+
+        <label for="obs">Observações de personalização (opcional)</label>
+        <input
+          id="obs"
+          type="text"
+          placeholder="Ex.: Gravação a laser do logótipo na cor branca"
+          [value]="observacao()"
+          (input)="observacao.set($any($event.target).value)"
+        />
+      </div>
+
+      <div class="card__acoes">
+        <button type="button" class="btn btn--primario" (click)="adicionarAoOrcamento()">
+          Adicionar ao orçamento
+        </button>
+        @if (adicionado()) {
+          <button type="button" class="btn btn--secundario" (click)="irParaOrcamento()">
+            Ir para o orçamento →
+          </button>
+        }
+      </div>
+
+      @if (adicionado()) {
+        <p class="aviso-sucesso">Item adicionado à lista de cotação com sucesso.</p>
+      }
+    </div>
+  </article>
+} @else {
+  <div class="vazio">
+    <p>Produto não encontrado.</p>
+    <a routerLink="/catalogo" class="btn btn--primario">Ver catálogo completo</a>
+  </div>
+}

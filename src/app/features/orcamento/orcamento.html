@@ -1,0 +1,112 @@
+<h1>Solicitação de Orçamento B2B</h1>
+<p class="subtitle">Revise os itens selecionados e preencha os dados da empresa para receber a proposta comercial.</p>
+
+@if (enviadoComSucesso()) {
+  <div class="confirmacao-box">
+    <h2>Solicitação enviada com sucesso!</h2>
+    <p>Protocolo de referência: <strong>{{ protocoloGerado() }}</strong></p>
+    <p>A nossa equipa comercial analisará as quantidades e personalizações informadas.</p>
+    <div class="card__acoes">
+      <button type="button" class="btn btn--primario" (click)="novoOrcamento()">Nova cotação</button>
+      <a routerLink="/catalogo" class="btn btn--secundario">Voltar ao catálogo</a>
+    </div>
+  </div>
+} @else if (orcamentoService.itens().length === 0) {
+  <div class="vazio">
+    <p>Ainda não existem itens na sua lista de orçamento.</p>
+    <a routerLink="/catalogo" class="btn btn--primario">Explorar catálogo</a>
+  </div>
+} @else {
+  <div class="orcamento-grid">
+    <section class="lista-itens">
+      <div class="lista-topo">
+        <h2>Itens selecionados ({{ orcamentoService.totalTiposProdutos() }})</h2>
+        <button type="button" class="btn-link-perigo" (click)="orcamentoService.limparOrcamento()">
+          Limpar lista
+        </button>
+      </div>
+
+      @for (item of orcamentoService.itens(); track item.produto.id) {
+        <div class="item-row">
+          <img [src]="item.produto.imagemUrl" [alt]="item.produto.nome" class="item-thumb" />
+
+          <div class="item-detalhes">
+            <h3>{{ item.produto.nome }}</h3>
+            <span class="sku">{{ item.produto.sku }} • Mín.: {{ item.produto.quantidadeMinima }} un.</span>
+            @if (item.observacao) {
+              <p class="item-obs">Obs.: {{ item.observacao }}</p>
+            }
+          </div>
+
+          <div class="item-qtd">
+            <label [for]="'qtd-' + item.produto.id">Qtd.</label>
+            <input
+              [id]="'qtd-' + item.produto.id"
+              type="number"
+              [min]="item.produto.quantidadeMinima"
+              [value]="item.quantidade"
+              (change)="orcamentoService.atualizarQuantidade(item.produto.id, +$any($event.target).value)"
+            />
+          </div>
+
+          <button
+            type="button"
+            class="btn btn--secundario"
+            (click)="orcamentoService.removerItem(item.produto.id)"
+          >
+            Remover
+          </button>
+        </div>
+      }
+
+      <div class="resumo-totais">
+        <span>Total de tipos de itens: <strong>{{ orcamentoService.totalTiposProdutos() }}</strong></span>
+        <span>Total de unidades: <strong>{{ orcamentoService.totalUnidades() }} un.</strong></span>
+      </div>
+    </section>
+
+    <section class="form-card">
+      <h2>Dados para cotação</h2>
+
+      <form [formGroup]="form" (ngSubmit)="enviarSolicitacao()" class="form-bloco">
+        <label for="empresa">Nome da empresa *</label>
+        <input id="empresa" type="text" formControlName="empresa" placeholder="Ex.: Empresa Exemplo Ltda" />
+        @if (form.controls.empresa.touched && form.controls.empresa.invalid) {
+          <small class="erro-campo">Informe o nome da empresa.</small>
+        }
+
+        <label for="cnpj">CNPJ *</label>
+        <input id="cnpj" type="text" formControlName="cnpj" placeholder="00.000.000/0001-00" />
+        @if (form.controls.cnpj.touched && form.controls.cnpj.invalid) {
+          <small class="erro-campo">Informe um CNPJ válido.</small>
+        }
+
+        <label for="responsavel">Responsável pelo pedido *</label>
+        <input id="responsavel" type="text" formControlName="responsavel" placeholder="Seu nome completo" />
+        @if (form.controls.responsavel.touched && form.controls.responsavel.invalid) {
+          <small class="erro-campo">Informe o nome do responsável.</small>
+        }
+
+        <label for="email">E-mail corporativo *</label>
+        <input id="email" type="email" formControlName="email" placeholder="compras@empresa.com.br" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <small class="erro-campo">Informe um e-mail válido.</small>
+        }
+
+        <label for="telefone">Telefone / WhatsApp *</label>
+        <input id="telefone" type="tel" formControlName="telefone" placeholder="(14) 99999-9999" />
+        @if (form.controls.telefone.touched && form.controls.telefone.invalid) {
+          <small class="erro-campo">Informe um telefone de contacto.</small>
+        }
+
+        <label for="prazo">Prazo desejado de entrega</label>
+        <input id="prazo" type="text" formControlName="prazoDesejado" placeholder="Ex.: Até 15/12/2026" />
+
+        <label for="obsGerais">Observações adicionais</label>
+        <textarea id="obsGerais" rows="3" formControlName="observacoesGerais"></textarea>
+
+        <button type="submit" class="btn btn--primario btn--full">Enviar solicitação de orçamento</button>
+      </form>
+    </section>
+  </div>
+}

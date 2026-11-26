@@ -1,0 +1,72 @@
+<section class="catalogo-header">
+  <div>
+    <h1>Catálogo Corporativo B2B</h1>
+    <p class="subtitle">Selecione itens para compor a sua solicitação de cotação com quantidade mínima e personalização.</p>
+  </div>
+</section>
+
+<div class="filtros">
+  <input
+    type="search"
+    class="input-busca"
+    placeholder="Buscar por nome, SKU ou descrição..."
+    [value]="termoBusca()"
+    (input)="termoBusca.set($any($event.target).value)"
+  />
+
+  <div class="categorias">
+    @for (cat of categorias; track cat) {
+      <button
+        type="button"
+        class="chip"
+        [class.chip--ativa]="categoriaSelecionada() === cat"
+        (click)="categoriaSelecionada.set(cat)"
+      >
+        {{ cat }}
+      </button>
+    }
+  </div>
+</div>
+
+@if (produtosFiltrados().length === 0) {
+  <div class="vazio">
+    <p>Nenhum item encontrado para os filtros aplicados.</p>
+    <button
+      type="button"
+      class="btn btn--secundario"
+      (click)="termoBusca.set(''); categoriaSelecionada.set('Todas')"
+    >
+      Limpar filtros
+    </button>
+  </div>
+} @else {
+  <div class="grid-produtos">
+    @for (produto of produtosFiltrados(); track produto.id) {
+      <article class="card">
+        <img [src]="produto.imagemUrl" [alt]="produto.nome" class="card__img" />
+
+        <div class="card__body">
+          <div class="card__meta">
+            <span class="tag">{{ produto.categoria }}</span>
+            <span class="sku">{{ produto.sku }}</span>
+          </div>
+
+          <h2 class="card__titulo">{{ produto.nome }}</h2>
+          <p class="card__desc">{{ produto.descricaoCurta }}</p>
+
+          <div class="card__info">
+            <span>Qtd. mín.: <strong>{{ produto.quantidadeMinima }} un.</strong></span>
+            <span>Prazo: <strong>{{ produto.prazoEntregaDias }} dias úteis</strong></span>
+          </div>
+
+          <div class="card__acoes">
+            <a [routerLink]="['/produto', produto.id]" class="btn btn--secundario">Ver detalhes</a>
+            <button type="button" class="btn btn--primario" (click)="adicionarMinimo(produto)">
+              {{ feedbackId() === produto.id ? 'Adicionado ✓' : 'Adicionar ao orçamento' }}
+            </button>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+}
