@@ -1,59 +1,73 @@
-# PortalOrcamentoB2b
+# Portal de Orçamentos B2B — Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Aplicação web B2B desenvolvida em **Angular** para consulta de catálogo corporativo, visualização de detalhes técnicos com regras de quantidade mínima e prazo, composição de lista de cotação com estado reativo e envio de solicitação de orçamento via formulário reativo.
 
-## Development server
+> **Deploy ao vivo:** `[Adicionar link da Vercel aqui]`  
+> **Repositório:** `[Adicionar link do GitHub aqui]`
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
-```
+## Destaques Técnicos
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+* **Estado Reativo com Angular Signals:** Gerenciamento centralizado dos itens selecionados, quantidades mínimas, totais computados (`computed`) e contador reativo no cabeçalho (`OrcamentoService`).
+* **Formulários Reativos com Validação:** Coleta de dados corporativos (`ReactiveFormsModule`, `FormBuilder` e `Validators`) com feedback visual de erros e geração de protocolo ao concluir a solicitação.
+* **Arquitetura Modular por Feature & Core:** Organização clara separando modelos e serviços de domínio (`core/`) das telas da aplicação (`features/catalogo`, `features/produto-detalhe` e `features/orcamento`).
+* **Roteamento Dinâmico & Renderização:** Navegação entre catálogo, página de detalhe por parâmetro (`produto/:id`) e solicitação de orçamento, com configuração de renderização configurada em `app.routes.server.ts`.
+* **Layout Responsivo:** Interface limpa construída com CSS moderno (Flexbox e Grid), busca instantânea e filtros por categoria.
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Funcionalidades
 
-```bash
-ng generate component component-name
-```
+1. **Catálogo Corporativo (`/catalogo`)**
+   * Busca por nome, SKU ou descrição.
+   * Filtro rápido por categoria.
+   * Exibição de quantidade mínima, prazo de entrega, acesso aos detalhes e adição rápida à cotação.
+2. **Detalhe do Produto (`/produto/:id`)**
+   * Especificações técnicas, descrição completa, regras de pedido mínimo e prazo médio.
+   * Definição de quantidade e observações de personalização antes de adicionar ao orçamento.
+3. **Solicitação de Orçamento (`/orcamento`)**
+   * Revisão dos itens selecionados, ajuste de quantidades, remoção individual ou limpeza da lista.
+   * Formulário B2B com validação dos campos obrigatórios e confirmação com número de protocolo.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## Stack Utilizada
 
-## Building
+* **Framework:** Angular (Standalone Components)
+* **Linguagem:** TypeScript
+* **Reatividade & Estado:** Angular Signals & Reactive Forms
+* **Roteamento:** Angular Router
+* **Estilização:** CSS3 (Grid, Flexbox e design responsivo)
 
-To build the project run:
+---
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+## Como Executar Localmente
 
 ```bash
-ng e2e
+# 1. Clone o repositório
+git clone [URL_DO_REPOSITORIO]
+
+# 2. Entre na pasta do projeto
+cd portal-orcamento-b2b
+
+# 3. Instale as dependências
+npm install
+
+# 4. Inicie o servidor de desenvolvimento
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Acesse `http://localhost:4200` no navegador. Para gerar o *build* de produção:
 
-## Additional Resources
+```bash
+npx ng build
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
+
+## Próximos Passos / Melhorias Futuras
+
+* Persistência da lista de orçamento no `localStorage` com proteção para execução em SSR.
+* Exportação ou resumo detalhado da cotação em formato estruturado.
+* Catálogo conectado a API externa.
